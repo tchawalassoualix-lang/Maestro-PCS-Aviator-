@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Générateur Avion</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #1e3c72, #2a5298);
+      color: white;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+    #result {
+      font-size: 3em;
+      margin: 20px;
+      font-weight: bold;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      background: #ff9800;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      color: white;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #e68900;
+    }
+    .plane {
+      position: relative;
+      width: 100px;
+      margin: 40px auto;
+    }
+    .plane img {
+      width: 100px;
+      animation: fly 2s ease-in-out forwards;
+      opacity: 0;
+    }
+    @keyframes fly {
+      0% { transform: translateX(-200px) rotate(-20deg); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateX(200px) rotate(20deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>✈️ Générateur Avion</h1>
+  <div id="result">---</div>
+  <button onclick="generateNumber()">Générer</button>
+
+  <div class="plane" id="plane">
+    <img src="https://cdn-icons-png.flaticon.com/512/2972/2972185.png" alt="Avion">
+  </div>
+
+  <script>
+    function generateNumber() {
+      const min = 12;
+      const max = 235;
+      const number = Math.floor(Math.random() * (max - min + 1)) + min;
+      document.getElementById("result").textContent = number;
+
+      // relancer animation avion
+      const plane = document.querySelector(".plane img");
+      plane.style.animation = "none";
+      plane.offsetHeight; // reset animation
+      plane.style.animation = null;
+    }
+  </script>
+</body>
+</html>
